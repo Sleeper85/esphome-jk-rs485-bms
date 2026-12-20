@@ -1,11 +1,12 @@
-# Updated : 2026.11.19
-# Version : 1.2.1
+# Updated : 2026.12.20
+# Version : 1.2.2
 # GitHub  : https://github.com/Sleeper85/esphome-jk-rs485-bms
 
 import esphome.codegen as cg
 from esphome.components import jk_rs485_sniffer
 import esphome.config_validation as cv
-from esphome.const import CONF_ID
+import esphome.final_validate as fv
+from esphome.const import CONF_ID, CONF_PLATFORM
 from ..jk_rs485_sniffer import CONF_JK_RS485_SNIFFER_ID, JK_RS485_SNIFFER_COMPONENT_SCHEMA, jk_rs485_sniffer_ns
 
 CODEOWNERS = ["@syssi","@txubelaxu","@Sleeper85"]
@@ -34,6 +35,42 @@ JK_RS485_BMS_COMPONENT_SCHEMA = cv.Schema(
         cv.GenerateID(CONF_JK_RS485_BMS_ID): cv.use_id(JkRS485Bms),
     }
 )
+
+# The component reads these two entities itself : without them no cell info frame is decoded
+# and the BMS never goes online. The keys are written out here, importing them from sensor.py
+# and number/__init__.py would be a circular import
+REQUIRED_ENTITIES = (
+    ("sensor", "cell_count_real"),
+    ("number", "cell_count_settings"),
+)
+
+# Checked on the whole configuration, not with cv.Required in the platform schemas : a
+# cv.Required key is only checked when a block of that platform exists, so a config without
+# any number block would still pass, and it would also be required in every other block of
+# the same platform declared for that BMS
+def _final_validate(config):
+    full_config = fv.full_config.get()
+    bms_id = config[CONF_ID]
+    missing = [
+        f"the '{key}' {domain}"
+        for domain, key in REQUIRED_ENTITIES
+        if not any(
+            conf.get(CONF_PLATFORM) == "jk_rs485_bms"
+            and conf.get(CONF_JK_RS485_BMS_ID) == bms_id
+            and key in conf
+            for conf in full_config.get(domain, [])
+        )
+    ]
+    # Both are reported at once, so that the user does not have to validate twice
+    if missing:
+        raise cv.Invalid(
+            f"jk_rs485_bms '{bms_id}' requires {' and '.join(missing)}, declared with "
+            f"'platform: jk_rs485_bms' and 'jk_rs485_bms_id: {bms_id}'. "
+            f"Without {'them' if len(missing) > 1 else 'it'} the cell info frames are not "
+            "decoded and the BMS never goes online"
+        )
+
+FINAL_VALIDATE_SCHEMA = _final_validate
 
 async def to_code(config):
     var = cg.new_Pvariable(config[CONF_ID])                               # var definition: BMS (conf_id)
