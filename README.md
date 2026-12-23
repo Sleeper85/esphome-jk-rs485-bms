@@ -5,6 +5,7 @@
 ![GitHub stars](https://img.shields.io/github/stars/Sleeper85/esphome-jk-rs485-bms)
 ![GitHub forks](https://img.shields.io/github/forks/Sleeper85/esphome-jk-rs485-bms)
 ![GitHub watchers](https://img.shields.io/github/watchers/Sleeper85/esphome-jk-rs485-bms)
+[![Badge Support](https://img.shields.io/badge/Support-JK_RS485_BMS-FFDD00?logo=buymeacoffee&logoColor=black)](#support)
 
 These ESPHome external components let one ESP32 read and configure up to 16 Jikong BMS (15
 when the ESP is the master). They use the `JK BMS RS485 Modbus V1.0` protocol over a single
@@ -497,3 +498,14 @@ logger:
 - [Changelog](documents/README/changelog/Changelog.md)
 - https://github.com/txubelaxu/esphome-jk-bms
 - https://github.com/syssi/esphome-jk-bms
+
+## Support
+
+These components are free and open source, and will stay that way — no paid features,
+no supporter-only functions, no locked code.
+
+If they saved you time or money, a coffee is welcome. It doesn't buy anything — the project
+stays exactly the same either way.
+
+[!["Buy Me A Coffee"](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/sleeper85)
+[!["PayPal"](https://img.shields.io/badge/PayPal-003087?logo=paypal&logoColor=white)](https://paypal.me/Sleeper85)
