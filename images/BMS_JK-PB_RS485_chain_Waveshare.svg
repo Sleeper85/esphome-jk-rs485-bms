@@ -1,0 +1,329 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1060" viewBox="0 0 1800 1060">
+<rect width="1800" height="1060" fill="#ffffff"/>
+<text x="60" y="60" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" text-anchor="start" font-weight="bold" fill="#222">JK-PB RS485-2 chain with a Waveshare ESP32-S3-RS485-CAN</text>
+<text x="60" y="95" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="normal" fill="#555">Mode 2: all BMS are slaves (DIP 1, 2, 3), the ESP is the master</text>
+<rect x="860" y="150" width="860" height="190" rx="10" fill="#f4f5f7" stroke="#333" stroke-width="3"/>
+<text x="880" y="184" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" text-anchor="start" font-weight="bold" fill="#222">BMS 1</text>
+<text x="970" y="184" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#555">JK-PB · DIP switch 1 · rs485_address 0x01</text>
+<rect x="885" y="238" width="42" height="42" fill="#ddd" stroke="#333" stroke-width="2"/>
+<rect x="895" y="248" width="22" height="22" fill="#bbb" stroke="#333"/>
+<text x="906" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#555">RESET</text>
+<rect x="950" y="234" width="96" height="50" fill="#1565c0" stroke="#333" stroke-width="2"/>
+<rect x="958" y="240" width="14" height="38" fill="#fff" stroke="#333"/>
+<rect x="960" y="242" width="10" height="16" fill="#333"/>
+<text x="965" y="300" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">1</text>
+<rect x="980" y="240" width="14" height="38" fill="#fff" stroke="#333"/>
+<rect x="982" y="260" width="10" height="16" fill="#333"/>
+<text x="987" y="300" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<rect x="1002" y="240" width="14" height="38" fill="#fff" stroke="#333"/>
+<rect x="1004" y="260" width="10" height="16" fill="#333"/>
+<text x="1009" y="300" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<rect x="1024" y="240" width="14" height="38" fill="#fff" stroke="#333"/>
+<rect x="1026" y="260" width="10" height="16" fill="#333"/>
+<text x="1031" y="300" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<text x="950" y="228" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#555">ON</text>
+<text x="998" y="320" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#555">DIP</text>
+<rect x="1075" y="236" width="120" height="46" fill="#2e7d32" stroke="#333" stroke-width="2"/>
+<circle cx="1090" cy="259" r="9" fill="#ccc" stroke="#333"/>
+<circle cx="1120" cy="259" r="9" fill="#ccc" stroke="#333"/>
+<circle cx="1150" cy="259" r="9" fill="#ccc" stroke="#333"/>
+<circle cx="1180" cy="259" r="9" fill="#ccc" stroke="#333"/>
+<text x="1135" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#555">DRY CONTACTS</text>
+<rect x="1225" y="226" width="78" height="62" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1233" y="234" width="62" height="38" fill="#2b2b2b"/>
+<rect x="1252.0" y="272" width="24" height="10" fill="#2b2b2b"/>
+<line x1="1239.0" y1="236" x2="1239.0" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1246.142857142857" y1="236" x2="1246.142857142857" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1253.2857142857142" y1="236" x2="1253.2857142857142" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1260.4285714285713" y1="236" x2="1260.4285714285713" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1267.5714285714287" y1="236" x2="1267.5714285714287" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1274.7142857142858" y1="236" x2="1274.7142857142858" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1281.857142857143" y1="236" x2="1281.857142857143" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1289.0" y1="236" x2="1289.0" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<rect x="1310" y="226" width="78" height="62" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1318" y="234" width="62" height="38" fill="#2b2b2b"/>
+<rect x="1337.0" y="272" width="24" height="10" fill="#2b2b2b"/>
+<line x1="1324.0" y1="236" x2="1324.0" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1331.142857142857" y1="236" x2="1331.142857142857" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1338.2857142857142" y1="236" x2="1338.2857142857142" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1345.4285714285713" y1="236" x2="1345.4285714285713" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1352.5714285714287" y1="236" x2="1352.5714285714287" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1359.7142857142858" y1="236" x2="1359.7142857142858" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1366.857142857143" y1="236" x2="1366.857142857143" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1374.0" y1="236" x2="1374.0" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<text x="1264" y="218" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#555">RS485-1</text>
+<text x="1349" y="218" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#555">CAN</text>
+<rect x="1415" y="232" width="58" height="52" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1423" y="240" width="42" height="28" fill="#2b2b2b"/>
+<rect x="1500" y="196" width="200" height="112" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="1515" y="226" width="78" height="62" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1523" y="234" width="62" height="38" fill="#2b2b2b"/>
+<rect x="1542.0" y="272" width="24" height="10" fill="#2b2b2b"/>
+<line x1="1529.0" y1="236" x2="1529.0" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1536.142857142857" y1="236" x2="1536.142857142857" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1543.2857142857142" y1="236" x2="1543.2857142857142" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1550.4285714285713" y1="236" x2="1550.4285714285713" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1557.5714285714287" y1="236" x2="1557.5714285714287" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1564.7142857142858" y1="236" x2="1564.7142857142858" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1571.857142857143" y1="236" x2="1571.857142857143" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1579.0" y1="236" x2="1579.0" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<rect x="1605" y="226" width="78" height="62" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1613" y="234" width="62" height="38" fill="#2b2b2b"/>
+<rect x="1632.0" y="272" width="24" height="10" fill="#2b2b2b"/>
+<line x1="1619.0" y1="236" x2="1619.0" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1626.142857142857" y1="236" x2="1626.142857142857" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1633.2857142857142" y1="236" x2="1633.2857142857142" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1640.4285714285713" y1="236" x2="1640.4285714285713" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1647.5714285714287" y1="236" x2="1647.5714285714287" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1654.7142857142858" y1="236" x2="1654.7142857142858" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1661.857142857143" y1="236" x2="1661.857142857143" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1669.0" y1="236" x2="1669.0" y2="250" stroke="#d4af37" stroke-width="2.5"/>
+<text x="1600" y="304" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1565c0">RS485-2</text>
+<rect x="860" y="420" width="860" height="190" rx="10" fill="#f4f5f7" stroke="#333" stroke-width="3"/>
+<text x="880" y="454" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" text-anchor="start" font-weight="bold" fill="#222">BMS 2</text>
+<text x="970" y="454" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#555">JK-PB · DIP switch 2 · rs485_address 0x02</text>
+<rect x="885" y="508" width="42" height="42" fill="#ddd" stroke="#333" stroke-width="2"/>
+<rect x="895" y="518" width="22" height="22" fill="#bbb" stroke="#333"/>
+<text x="906" y="580" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#555">RESET</text>
+<rect x="950" y="504" width="96" height="50" fill="#1565c0" stroke="#333" stroke-width="2"/>
+<rect x="958" y="510" width="14" height="38" fill="#fff" stroke="#333"/>
+<rect x="960" y="530" width="10" height="16" fill="#333"/>
+<text x="965" y="570" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">1</text>
+<rect x="980" y="510" width="14" height="38" fill="#fff" stroke="#333"/>
+<rect x="982" y="512" width="10" height="16" fill="#333"/>
+<text x="987" y="570" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<rect x="1002" y="510" width="14" height="38" fill="#fff" stroke="#333"/>
+<rect x="1004" y="530" width="10" height="16" fill="#333"/>
+<text x="1009" y="570" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<rect x="1024" y="510" width="14" height="38" fill="#fff" stroke="#333"/>
+<rect x="1026" y="530" width="10" height="16" fill="#333"/>
+<text x="1031" y="570" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<text x="950" y="498" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#555">ON</text>
+<text x="998" y="590" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#555">DIP</text>
+<rect x="1075" y="506" width="120" height="46" fill="#2e7d32" stroke="#333" stroke-width="2"/>
+<circle cx="1090" cy="529" r="9" fill="#ccc" stroke="#333"/>
+<circle cx="1120" cy="529" r="9" fill="#ccc" stroke="#333"/>
+<circle cx="1150" cy="529" r="9" fill="#ccc" stroke="#333"/>
+<circle cx="1180" cy="529" r="9" fill="#ccc" stroke="#333"/>
+<text x="1135" y="580" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#555">DRY CONTACTS</text>
+<rect x="1225" y="496" width="78" height="62" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1233" y="504" width="62" height="38" fill="#2b2b2b"/>
+<rect x="1252.0" y="542" width="24" height="10" fill="#2b2b2b"/>
+<line x1="1239.0" y1="506" x2="1239.0" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1246.142857142857" y1="506" x2="1246.142857142857" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1253.2857142857142" y1="506" x2="1253.2857142857142" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1260.4285714285713" y1="506" x2="1260.4285714285713" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1267.5714285714287" y1="506" x2="1267.5714285714287" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1274.7142857142858" y1="506" x2="1274.7142857142858" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1281.857142857143" y1="506" x2="1281.857142857143" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1289.0" y1="506" x2="1289.0" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<rect x="1310" y="496" width="78" height="62" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1318" y="504" width="62" height="38" fill="#2b2b2b"/>
+<rect x="1337.0" y="542" width="24" height="10" fill="#2b2b2b"/>
+<line x1="1324.0" y1="506" x2="1324.0" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1331.142857142857" y1="506" x2="1331.142857142857" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1338.2857142857142" y1="506" x2="1338.2857142857142" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1345.4285714285713" y1="506" x2="1345.4285714285713" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1352.5714285714287" y1="506" x2="1352.5714285714287" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1359.7142857142858" y1="506" x2="1359.7142857142858" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1366.857142857143" y1="506" x2="1366.857142857143" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1374.0" y1="506" x2="1374.0" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<text x="1264" y="488" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#555">RS485-1</text>
+<text x="1349" y="488" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#555">CAN</text>
+<rect x="1415" y="502" width="58" height="52" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1423" y="510" width="42" height="28" fill="#2b2b2b"/>
+<rect x="1500" y="466" width="200" height="112" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="1515" y="496" width="78" height="62" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1523" y="504" width="62" height="38" fill="#2b2b2b"/>
+<rect x="1542.0" y="542" width="24" height="10" fill="#2b2b2b"/>
+<line x1="1529.0" y1="506" x2="1529.0" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1536.142857142857" y1="506" x2="1536.142857142857" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1543.2857142857142" y1="506" x2="1543.2857142857142" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1550.4285714285713" y1="506" x2="1550.4285714285713" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1557.5714285714287" y1="506" x2="1557.5714285714287" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1564.7142857142858" y1="506" x2="1564.7142857142858" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1571.857142857143" y1="506" x2="1571.857142857143" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1579.0" y1="506" x2="1579.0" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<rect x="1605" y="496" width="78" height="62" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1613" y="504" width="62" height="38" fill="#2b2b2b"/>
+<rect x="1632.0" y="542" width="24" height="10" fill="#2b2b2b"/>
+<line x1="1619.0" y1="506" x2="1619.0" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1626.142857142857" y1="506" x2="1626.142857142857" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1633.2857142857142" y1="506" x2="1633.2857142857142" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1640.4285714285713" y1="506" x2="1640.4285714285713" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1647.5714285714287" y1="506" x2="1647.5714285714287" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1654.7142857142858" y1="506" x2="1654.7142857142858" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1661.857142857143" y1="506" x2="1661.857142857143" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1669.0" y1="506" x2="1669.0" y2="520" stroke="#d4af37" stroke-width="2.5"/>
+<text x="1600" y="574" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1565c0">RS485-2</text>
+<rect x="860" y="690" width="860" height="190" rx="10" fill="#f4f5f7" stroke="#333" stroke-width="3"/>
+<text x="880" y="724" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" text-anchor="start" font-weight="bold" fill="#222">BMS 3</text>
+<text x="970" y="724" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="start" font-weight="normal" fill="#555">JK-PB · DIP switch 3 · rs485_address 0x03</text>
+<rect x="885" y="778" width="42" height="42" fill="#ddd" stroke="#333" stroke-width="2"/>
+<rect x="895" y="788" width="22" height="22" fill="#bbb" stroke="#333"/>
+<text x="906" y="850" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#555">RESET</text>
+<rect x="950" y="774" width="96" height="50" fill="#1565c0" stroke="#333" stroke-width="2"/>
+<rect x="958" y="780" width="14" height="38" fill="#fff" stroke="#333"/>
+<rect x="960" y="782" width="10" height="16" fill="#333"/>
+<text x="965" y="840" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">1</text>
+<rect x="980" y="780" width="14" height="38" fill="#fff" stroke="#333"/>
+<rect x="982" y="782" width="10" height="16" fill="#333"/>
+<text x="987" y="840" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<rect x="1002" y="780" width="14" height="38" fill="#fff" stroke="#333"/>
+<rect x="1004" y="800" width="10" height="16" fill="#333"/>
+<text x="1009" y="840" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<rect x="1024" y="780" width="14" height="38" fill="#fff" stroke="#333"/>
+<rect x="1026" y="800" width="10" height="16" fill="#333"/>
+<text x="1031" y="840" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<text x="950" y="768" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#555">ON</text>
+<text x="998" y="860" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#555">DIP</text>
+<rect x="1075" y="776" width="120" height="46" fill="#2e7d32" stroke="#333" stroke-width="2"/>
+<circle cx="1090" cy="799" r="9" fill="#ccc" stroke="#333"/>
+<circle cx="1120" cy="799" r="9" fill="#ccc" stroke="#333"/>
+<circle cx="1150" cy="799" r="9" fill="#ccc" stroke="#333"/>
+<circle cx="1180" cy="799" r="9" fill="#ccc" stroke="#333"/>
+<text x="1135" y="850" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#555">DRY CONTACTS</text>
+<rect x="1225" y="766" width="78" height="62" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1233" y="774" width="62" height="38" fill="#2b2b2b"/>
+<rect x="1252.0" y="812" width="24" height="10" fill="#2b2b2b"/>
+<line x1="1239.0" y1="776" x2="1239.0" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1246.142857142857" y1="776" x2="1246.142857142857" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1253.2857142857142" y1="776" x2="1253.2857142857142" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1260.4285714285713" y1="776" x2="1260.4285714285713" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1267.5714285714287" y1="776" x2="1267.5714285714287" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1274.7142857142858" y1="776" x2="1274.7142857142858" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1281.857142857143" y1="776" x2="1281.857142857143" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1289.0" y1="776" x2="1289.0" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<rect x="1310" y="766" width="78" height="62" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1318" y="774" width="62" height="38" fill="#2b2b2b"/>
+<rect x="1337.0" y="812" width="24" height="10" fill="#2b2b2b"/>
+<line x1="1324.0" y1="776" x2="1324.0" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1331.142857142857" y1="776" x2="1331.142857142857" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1338.2857142857142" y1="776" x2="1338.2857142857142" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1345.4285714285713" y1="776" x2="1345.4285714285713" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1352.5714285714287" y1="776" x2="1352.5714285714287" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1359.7142857142858" y1="776" x2="1359.7142857142858" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1366.857142857143" y1="776" x2="1366.857142857143" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1374.0" y1="776" x2="1374.0" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<text x="1264" y="758" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#555">RS485-1</text>
+<text x="1349" y="758" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#555">CAN</text>
+<rect x="1415" y="772" width="58" height="52" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1423" y="780" width="42" height="28" fill="#2b2b2b"/>
+<rect x="1500" y="736" width="200" height="112" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="1515" y="766" width="78" height="62" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1523" y="774" width="62" height="38" fill="#2b2b2b"/>
+<rect x="1542.0" y="812" width="24" height="10" fill="#2b2b2b"/>
+<line x1="1529.0" y1="776" x2="1529.0" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1536.142857142857" y1="776" x2="1536.142857142857" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1543.2857142857142" y1="776" x2="1543.2857142857142" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1550.4285714285713" y1="776" x2="1550.4285714285713" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1557.5714285714287" y1="776" x2="1557.5714285714287" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1564.7142857142858" y1="776" x2="1564.7142857142858" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1571.857142857143" y1="776" x2="1571.857142857143" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1579.0" y1="776" x2="1579.0" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<rect x="1605" y="766" width="78" height="62" rx="3" fill="#cfd4d9" stroke="#333" stroke-width="2"/>
+<rect x="1613" y="774" width="62" height="38" fill="#2b2b2b"/>
+<rect x="1632.0" y="812" width="24" height="10" fill="#2b2b2b"/>
+<line x1="1619.0" y1="776" x2="1619.0" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1626.142857142857" y1="776" x2="1626.142857142857" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1633.2857142857142" y1="776" x2="1633.2857142857142" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1640.4285714285713" y1="776" x2="1640.4285714285713" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1647.5714285714287" y1="776" x2="1647.5714285714287" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1654.7142857142858" y1="776" x2="1654.7142857142858" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1661.857142857143" y1="776" x2="1661.857142857143" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<line x1="1669.0" y1="776" x2="1669.0" y2="790" stroke="#d4af37" stroke-width="2.5"/>
+<text x="1600" y="844" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1565c0">RS485-2</text>
+<path d="M1644.0,257.0 C1794.0,317.0 1784.0,317.0 1554.0,527.0" fill="none" stroke="#0d47a1" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<path d="M1644.0,257.0 C1794.0,317.0 1784.0,317.0 1554.0,527.0" fill="none" stroke="#42a5f5" stroke-width="6" stroke-linecap="round"/>
+<rect x="1630.0" y="243.0" width="28" height="28" rx="4" fill="#e0e0e0" stroke="#0d47a1" stroke-width="3"/>
+<rect x="1540.0" y="513.0" width="28" height="28" rx="4" fill="#e0e0e0" stroke="#0d47a1" stroke-width="3"/>
+<path d="M1644.0,527.0 C1794.0,587.0 1784.0,587.0 1554.0,797.0" fill="none" stroke="#0d47a1" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<path d="M1644.0,527.0 C1794.0,587.0 1784.0,587.0 1554.0,797.0" fill="none" stroke="#42a5f5" stroke-width="6" stroke-linecap="round"/>
+<rect x="1630.0" y="513.0" width="28" height="28" rx="4" fill="#e0e0e0" stroke="#0d47a1" stroke-width="3"/>
+<rect x="1540.0" y="783.0" width="28" height="28" rx="4" fill="#e0e0e0" stroke="#0d47a1" stroke-width="3"/>
+<rect x="150" y="300" width="250" height="560" rx="14" fill="#f2f2f2" stroke="#333" stroke-width="3"/>
+<rect x="220" y="272" width="110" height="34" rx="6" fill="#ff5722" stroke="#333" stroke-width="2"/>
+<circle cx="200" cy="340" r="15" fill="#999" stroke="#333" stroke-width="2"/>
+<line x1="190" y1="340" x2="210" y2="340" stroke="#333" stroke-width="3"/>
+<circle cx="250" cy="340" r="15" fill="#999" stroke="#333" stroke-width="2"/>
+<line x1="240" y1="340" x2="260" y2="340" stroke="#333" stroke-width="3"/>
+<circle cx="300" cy="340" r="15" fill="#999" stroke="#333" stroke-width="2"/>
+<line x1="290" y1="340" x2="310" y2="340" stroke="#333" stroke-width="3"/>
+<circle cx="350" cy="340" r="15" fill="#999" stroke="#333" stroke-width="2"/>
+<line x1="340" y1="340" x2="360" y2="340" stroke="#333" stroke-width="3"/>
+<rect x="180" y="380" width="190" height="390" rx="8" fill="#1b1b1b"/>
+<rect x="192" y="394" width="54" height="26" rx="8" fill="#7cc242"/>
+<rect x="202" y="401" width="34" height="12" rx="6" fill="#1b1b1b"/>
+<text x="219" y="438" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#ddd">USB-C</text>
+<circle cx="292" cy="407" r="20" fill="#7cc242"/>
+<text x="292" y="413" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#fff">GND</text>
+<circle cx="340" cy="407" r="20" fill="#7cc242"/>
+<text x="340" y="413" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#fff">VCC</text>
+<text x="316" y="450" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#fff">DC 7~36V</text>
+<circle cx="220" cy="490" r="12" fill="#c8a27a"/>
+<text x="220" y="518" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#ddd">CAN</text>
+<circle cx="275" cy="490" r="12" fill="#c8a27a"/>
+<text x="275" y="518" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#ddd">RS485</text>
+<circle cx="330" cy="490" r="12" fill="#c62828"/>
+<text x="330" y="518" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#ddd">PWR</text>
+<text x="275.0" y="625" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle" transform="rotate(90 275.0 625)">ESP32-S3-RS485-CAN</text>
+<text x="228" y="730" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#fff">CAN</text>
+<text x="322" y="730" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#fff">RS485</text>
+<circle cx="205" cy="756" r="19" fill="#7cc242"/>
+<text x="205" y="762" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#fff">L</text>
+<circle cx="252" cy="756" r="19" fill="#7cc242"/>
+<text x="252" y="762" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#fff">H</text>
+<circle cx="299" cy="756" r="19" fill="#7cc242"/>
+<text x="299" y="762" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#fff">B-</text>
+<circle cx="346" cy="756" r="19" fill="#7cc242"/>
+<text x="346" y="762" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#fff">A+</text>
+<circle cx="200" cy="820" r="15" fill="#999" stroke="#333" stroke-width="2"/>
+<line x1="190" y1="820" x2="210" y2="820" stroke="#333" stroke-width="3"/>
+<circle cx="250" cy="820" r="15" fill="#999" stroke="#333" stroke-width="2"/>
+<line x1="240" y1="820" x2="260" y2="820" stroke="#333" stroke-width="3"/>
+<circle cx="300" cy="820" r="15" fill="#999" stroke="#333" stroke-width="2"/>
+<line x1="290" y1="820" x2="310" y2="820" stroke="#333" stroke-width="3"/>
+<circle cx="350" cy="820" r="15" fill="#999" stroke="#333" stroke-width="2"/>
+<line x1="340" y1="820" x2="360" y2="820" stroke="#333" stroke-width="3"/>
+<text x="275.0" y="900" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#222">Waveshare ESP32-S3-RS485-CAN</text>
+<text x="275.0" y="926" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" fill="#555">set the RS485 120R jumper (end of the bus)</text>
+<path d="M300,820 C300,940 552,836 592,666" fill="none" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+<path d="M300,820 C300,940 552,836 592,666" fill="none" stroke="#ffd8b0" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M350,820 C350,940 562,838 602,668" fill="none" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+<path d="M350,820 C350,940 562,838 602,668" fill="none" stroke="#ef6c00" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M610,666 C630,720 660,740 680,750" fill="none" stroke="#333" stroke-width="7" stroke-linecap="round"/>
+<path d="M610,666 C630,720 660,740 680,750" fill="none" stroke="#c8e6c9" stroke-width="4.5" stroke-linecap="round"/>
+<text x="690" y="756" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" fill="#666">pin 3 (GND):</text>
+<text x="690" y="774" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" fill="#666">not connected</text>
+<text x="420" y="705" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="start" font-weight="bold" fill="#222">B-  ← pin 1 (B)</text>
+<text x="420" y="727" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="start" font-weight="bold" fill="#222">A+  ← pin 2 (A)</text>
+<path d="M600,660 C600,300 675,128 955,128 L1464.0,128 C1534.0,128 1554.0,170 1554.0,257.0" fill="none" stroke="#0d47a1" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+<path d="M600,660 C600,300 675,128 955,128 L1464.0,128 C1534.0,128 1554.0,170 1554.0,257.0" fill="none" stroke="#42a5f5" stroke-width="6" stroke-linecap="round"/>
+<rect x="1540.0" y="243.0" width="28" height="28" rx="4" fill="#e0e0e0" stroke="#0d47a1" stroke-width="3"/>
+<rect x="591" y="620" width="18" height="40" fill="#1565c0" stroke="#0d47a1" stroke-width="2"/>
+<text x="1020" y="118" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="start" font-weight="bold" fill="#0d47a1">RJ45 network cable</text>
+<text x="620" y="640" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" fill="#0d47a1">stripped end</text>
+<path d="M880,925 h90 v62 h-20 v16 h-50 v-16 h-20 z" fill="#e8eef3" stroke="#333" stroke-width="2.5"/>
+<line x1="892.0" y1="929" x2="892.0" y2="955" stroke="#d4af37" stroke-width="3"/>
+<text x="892.0" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">1</text>
+<line x1="901.4" y1="929" x2="901.4" y2="955" stroke="#d4af37" stroke-width="3"/>
+<text x="901.4" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">2</text>
+<line x1="910.8" y1="929" x2="910.8" y2="955" stroke="#d4af37" stroke-width="3"/>
+<text x="910.8" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">3</text>
+<line x1="920.2" y1="929" x2="920.2" y2="955" stroke="#d4af37" stroke-width="3"/>
+<text x="920.2" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">4</text>
+<line x1="929.6" y1="929" x2="929.6" y2="955" stroke="#d4af37" stroke-width="3"/>
+<text x="929.6" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">5</text>
+<line x1="939.0" y1="929" x2="939.0" y2="955" stroke="#d4af37" stroke-width="3"/>
+<text x="939.0" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">6</text>
+<line x1="948.4" y1="929" x2="948.4" y2="955" stroke="#d4af37" stroke-width="3"/>
+<text x="948.4" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">7</text>
+<line x1="957.8" y1="929" x2="957.8" y2="955" stroke="#d4af37" stroke-width="3"/>
+<text x="957.8" y="919" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#222">8</text>
+<text x="1000" y="933" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="start" font-weight="bold" fill="#222">RJ45 plug at the BMS end: contacts facing you, cable down</text>
+<text x="1000" y="959" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="start" font-weight="normal" fill="#222">pin 1 = B  ·  pin 2 = A  ·  pin 3 = GND</text>
+<text x="1000" y="983" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" fill="#666">also pins 8-7-6 · T568B colors: orange-white (B), orange (A), green-white (GND)</text>
+<text x="1000" y="1005" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="normal" fill="#666">The Waveshare RS485 port is isolated and has no GND terminal.</text>
+<text x="275.0" y="250" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#222">Power: DC 7 – 36 V or USB-C</text>
+<text x="60" y="1040" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" text-anchor="start" font-weight="normal" fill="#444">Waveshare internal UART: TX GPIO17 · RX GPIO18 · flow control GPIO21</text>
+</svg>

@@ -11,6 +11,7 @@ Changes to the `jk_rs485_sniffer` and `jk_rs485_bms` ESPHome components. Each fi
 * JK RS485 1.2 :
   * Repository renamed from `esphome-components` to `esphome-jk-rs485-bms` : use `github://Sleeper85/esphome-jk-rs485-bms` in `external_components`. The old address still redirects, so existing YAML keeps working, and YamBMS already uses the new one
   * New documentation :
+    * [README](../../../README.md) rewritten for 1.2 : supported BMS (all JK-PB, and JK-B from HW V11A / SW V11.54 with the Jikong RS485 adapter), Mode 1 and Mode 2, talk pin, wiring (Waveshare ESP32-S3-RS485-CAN chain of 3 JK-PB), JK-PB and JK-B setup, configuration, migration from 1.1, writing settings
     * Jikong register map : [Jikong BMS RS485 modbus protocol V1.1.pdf](../../RS485/Jikong%20BMS%20RS485%20modbus%20protocol%20V1.1.pdf)
     * [Code audit of version 1.1](../Audit_version_1.1.md) : every defect found in 1.1, how it was fixed in 1.2 (with the commit), what was confirmed on a bench, and what is still open
     * Example YAMLs [jk_bms_rs485_mode1.yaml](../../../jk_bms_rs485_mode1.yaml) and [jk_bms_rs485_mode2.yaml](../../../jk_bms_rs485_mode2.yaml) : one sniffer and eight BMS in Mode 1 (a JK-PB master at `0x00`) and Mode 2 (the ESP is the master), built on the JK packages of [esphome-packages](https://github.com/Sleeper85/esphome-packages)
