@@ -1,0 +1,224 @@
+# Updated : 2026.12.23
+# Version : 1.0.2
+# GitHub  : https://github.com/Sleeper85/esphome-packages
+
+# This YAML is free software: you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation, either version 3
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <http://www.gnu.org/licenses/gpl.html>.
+
+################################################################################
+
+# If needed, configure a static IP here
+# wifi:
+#   manual_ip:
+#     static_ip: 192.168.0.85
+#     gateway: 192.168.0.1
+#     subnet: 255.255.255.0
+#     dns1: 8.8.8.8
+#     dns2: 8.8.4.4
+
+logger:
+  level: INFO # VERBOSE / DEBUG / INFO / WARN
+
+ota:
+  platform: esphome
+  
+# Please use the native `api` component instead of the `mqtt` section.
+# If you use Home Assistant, the native API is more lightweight.
+# If there is no HA server connected to this API, the ESP32 reboots every 15 minutes to try to resolve the problem.
+# The "reboot_timeout: 0s" option will keep your ESP32 up and running even if you lose connection to your HA server.
+api:
+  reboot_timeout: 0s
+
+# If you don't want to use ESPHome's native API you can use MQTT instead.
+# In this case don't forget to remove the 'api:' section.
+# mqtt:
+#   broker: !secret mqtt_host
+#   username: !secret mqtt_username
+#   password: !secret mqtt_password
+#   id: mqtt_client
+
+# Please note that enabling this component will take up a lot of memory and may decrease
+# stability and be the cause of reboot depending on the capabilities of the board used.
+# web_server:
+#   port: 80
+#   log: false
+#   ota: false
+
+# +--------------------------------------+
+# | Global Settings                      |
+# +--------------------------------------+
+substitutions:
+  # Name
+  hostname: 'jk-bms-node' # This is the name of the ESP32 node. It should always be unique in your ESPHome network.
+  friendly_name : 'JK-BMS' # Name of the ESP32 node in Home Assistant. Each package adds its own sub-device under it.
+
+# +--------------------------------------+
+# | Packages                             |
+# +--------------------------------------+
+packages:
+  remote_packages:
+    url: https://github.com/Sleeper85/esphome-packages
+    ref: main
+    refresh: 60min
+    files:
+
+  # +------------------------------------------------------------------------------+
+  # | >>> UNCOMMENT YOUR BOARD
+  # | >>> ONLY ONE BOARD !
+  # +------------------------------------------------------------------------------+
+
+      - path: 'packages/board/board_ESP32_Generic.yaml'
+      # - path: 'packages/board/board_ESP32_Atom-Lite.yaml'
+      # - path: 'packages/board/board_ESP32_DevKit-V1.yaml'
+      # - path: 'packages/board/board_ESP32_EVB.yaml'
+      # - path: 'packages/board/board_ESP32_iBMS_CAN_RS485_V3.3.yaml'
+      # - path: 'packages/board/board_ESP32_LilyGo-T-CAN485.yaml'
+      # - path: 'packages/board/board_ESP32-C3_DevKitM-1.yaml'
+      # - path: 'packages/board/board_ESP32-C3_ETH01-EVO.yaml'
+      # - path: 'packages/board/board_ESP32-C3_FlipC3.yaml'
+      # - path: 'packages/board/board_ESP32-S3_Generic.yaml'
+      # - path: 'packages/board/board_ESP32-S3_AtomS3-Lite.yaml'
+      # - path: 'packages/board/board_ESP32-S3_AtomS3.yaml'
+      # - path: 'packages/board/board_ESP32-S3_AtomS3R.yaml'
+      # - path: 'packages/board/board_ESP32-S3_DevKitC-1_LED-38.yaml'
+      # - path: 'packages/board/board_ESP32-S3_DevKitC-1_LED-48.yaml'
+      # - path: 'packages/board/board_ESP32-S3_LilyGo-T-Connect.yaml'
+      # - path: 'packages/board/board_ESP32-S3_LilyGo-T-Connect-Pro.yaml'
+      # - path: 'packages/board/board_ESP32-S3_WS-ETH.yaml'
+      # - path: 'packages/board/board_ESP32-S3_WS-RS485-CAN.yaml'
+      # - path: 'packages/board/board_ESP32-S3_WS-Touch-LCD-4.3.yaml'
+      # - path: 'packages/board/board_ESP32-S3_WS-Touch-LCD-7.yaml'
+      # - path: 'packages/board/board_ESP32-S3_XIAO.yaml'
+      # - path: 'packages/board/board_ESP32-S3_YBoard.yaml'
+
+
+
+  # +------------------------------------------------------------------------------+
+  # | >>> Board Options
+  # | >>> Uncomment your interfaces and options
+  # +------------------------------------------------------------------------------+
+
+      # PSRAM octal 80Mhz
+      # - path: 'packages/board/board_options_PSRAM_octal_80Mhz.yaml'
+
+      # WiFi AP @ 192.168.4.1
+      # - path: 'packages/board/board_options_wifi_ap.yaml'
+
+      # Captive Portal @ 192.168.4.1
+      # - path: 'packages/board/board_options_captive_portal.yaml'
+
+
+
+  # +------------------------------------------------------------------------------+
+  # | >>> Devices packages
+  # +------------------------------------------------------------------------------+
+
+      # JK-BMS RS485 sniffer : the UART named by `sniffer_uart_id` is declared by this package
+      # Components and documentation : https://github.com/Sleeper85/esphome-jk-rs485-bms
+      - path: 'packages/bms/jk/jk_bms_rs485_sniffer.yaml'
+        vars:
+          sniffer_uart_id: 'uart_esp_1'                             # uart_esp_1 / uart_esp_2 / uart_esp_3
+          sniffer_baud_rate: '115200'                               # baud rate of the JK-BMS RS485 bus
+          # uart_flow_control_pin: ${talk_pin}                      # only if your RS485 transceiver needs a flow control pin
+
+      # +--------------------------------------------------------------------------+
+      # | MODE 1 : a BMS is the master of the bus (address 0x00), e.g. a JK-PB
+      # | The sniffer listens to the traffic and only queries the slaves for the
+      # | device info (names, versions) that the master does not broadcast.
+      # | Addresses : 0x00 (master) to 0x0F, max 16 BMS.
+      # | JK-B : no master role is known to date, even though the address 0x00 can
+      # |        be set with the protocol `001 - JK BMS RS485 Modbus V1.0`.
+      # |        Never give the address 0x00 to a JK-B : it will not be supervised
+      # |        and the sniffer will switch to mode 2.
+      # |        A JK-PB master with JK-B slaves may work, but is untested to date.
+      # +--------------------------------------------------------------------------+
+
+      # BMS 1 (master)
+      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full
+        vars:
+          bms_id: '1'                                               # must be a number, prefix of all IDs of this package (bms1_...)
+          bms_name: 'JK-BMS 1'                                      # Name of the sub-device in Home Assistant
+          bms_address: '0x00'                                       # BMS 1 DIP switch (0x00 = master)
+          bms_update_interval: '5s'
+
+      # BMS 2 (slave)
+      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+        vars:
+          bms_id: '2'                                               # must be a number, prefix of all IDs of this package (bms2_...)
+          bms_name: 'JK-BMS 2'                                      # Name of the sub-device in Home Assistant
+          bms_address: '0x01'                                       # BMS 2 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
+          bms_update_interval: '5s'
+
+      # BMS 3 (slave)
+      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+        vars:
+          bms_id: '3'                                               # must be a number, prefix of all IDs of this package (bms3_...)
+          bms_name: 'JK-BMS 3'                                      # Name of the sub-device in Home Assistant
+          bms_address: '0x02'                                       # BMS 3 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
+          bms_update_interval: '5s'
+
+      # BMS 4 (slave)
+      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+        vars:
+          bms_id: '4'                                               # must be a number, prefix of all IDs of this package (bms4_...)
+          bms_name: 'JK-BMS 4'                                      # Name of the sub-device in Home Assistant
+          bms_address: '0x03'                                       # BMS 4 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
+          bms_update_interval: '5s'
+
+      # BMS 5 (slave)
+      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+        vars:
+          bms_id: '5'                                               # must be a number, prefix of all IDs of this package (bms5_...)
+          bms_name: 'JK-BMS 5'                                      # Name of the sub-device in Home Assistant
+          bms_address: '0x04'                                       # BMS 5 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
+          bms_update_interval: '5s'
+
+      # BMS 6 (slave)
+      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+        vars:
+          bms_id: '6'                                               # must be a number, prefix of all IDs of this package (bms6_...)
+          bms_name: 'JK-BMS 6'                                      # Name of the sub-device in Home Assistant
+          bms_address: '0x05'                                       # BMS 6 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
+          bms_update_interval: '5s'
+
+      # BMS 7 (slave)
+      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+        vars:
+          bms_id: '7'                                               # must be a number, prefix of all IDs of this package (bms7_...)
+          bms_name: 'JK-BMS 7'                                      # Name of the sub-device in Home Assistant
+          bms_address: '0x06'                                       # BMS 7 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
+          bms_update_interval: '5s'
+
+      # BMS 8 (slave)
+      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+        vars:
+          bms_id: '8'                                               # must be a number, prefix of all IDs of this package (bms8_...)
+          bms_name: 'JK-BMS 8'                                      # Name of the sub-device in Home Assistant
+          bms_address: '0x07'                                       # BMS 8 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
+          bms_update_interval: '5s'
+
+      # Remove the blocks of the BMS you do not have, or add more with the next `bms_id` and address (max 16 BMS, 0x00 to 0x0F)
+
+
+  # +------------------------------------------------------------------------------+
+  # | >>> DEBUG
+  # +------------------------------------------------------------------------------+
+
+      - path: packages/base/device_debug_ESP32.yaml
+      # - path: packages/base/device_debug_ESP32_PSRAM.yaml
+        vars:
+          debug_name: 'Debug'
+          debug_update_interval: '5s'
+          # Size of your PSRAM in bits
+          # 8Mb='8388608' | 6Mb='6291456' | 4Mb='4194304' | 2Mb='2097152' | NoPSRAM='0'
+          debug_psram_size: '8388608'

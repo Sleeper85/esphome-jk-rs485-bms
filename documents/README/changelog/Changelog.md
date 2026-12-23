@@ -13,6 +13,7 @@ Changes to the `jk_rs485_sniffer` and `jk_rs485_bms` ESPHome components. Each fi
   * New documentation :
     * Jikong register map : [Jikong BMS RS485 modbus protocol V1.1.pdf](../../RS485/Jikong%20BMS%20RS485%20modbus%20protocol%20V1.1.pdf)
     * [Code audit of version 1.1](../Audit_version_1.1.md) : every defect found in 1.1, how it was fixed in 1.2 (with the commit), what was confirmed on a bench, and what is still open
+    * Example YAMLs [jk_bms_rs485_mode1.yaml](../../../jk_bms_rs485_mode1.yaml) and [jk_bms_rs485_mode2.yaml](../../../jk_bms_rs485_mode2.yaml) : one sniffer and eight BMS in Mode 1 (a JK-PB master at `0x00`) and Mode 2 (the ESP is the master), built on the JK packages of [esphome-packages](https://github.com/Sleeper85/esphome-packages)
 
   * **Breaking change** - Removed the `protocol_version` key of `jk_rs485_sniffer` : the JK-PB RS485 protocol has only one version. Remove it from your YAML, otherwise ESPHome reports `[protocol_version] is an invalid option`
   * **Breaking change** - Removed the entities that were declared but never published by the BMS : remove them from your YAML, otherwise ESPHome reports them as invalid options
