@@ -1,5 +1,5 @@
-// Updated : 2026.11.19
-// Version : 1.2.4
+// Updated : 2026.12.25
+// Version : 1.2.5
 // GitHub  : https://github.com/Sleeper85/esphome-jk-rs485-bms
 
 // This YAML is free software: you can redistribute it and/or
@@ -17,6 +17,7 @@
 
 #include "jk_rs485_bms.h"
 
+#include <cinttypes>
 #include <cstring>
 
 float uint32_to_float(const uint8_t* byteArray)
@@ -125,7 +126,7 @@ static inline std::string hex_dump(const uint8_t *data, size_t length) {
   return out;
 }
 static const uint8_t MAX_NO_RESPONSE_COUNT = 10;
-static const uint8_t ERRORS_SIZE = 24;
+static const uint8_t ERRORS_SIZE = 29;
 
 static const char *const ERRORS[ERRORS_SIZE] = {
     "Wire resistance",                   // Bit 0
@@ -152,6 +153,11 @@ static const char *const ERRORS[ERRORS_SIZE] = {
     "Battery Over Temp Alarm",           // Bit 21
     "Temperature sensor anomaly",        // Bit 22
     "PLCModule anomaly",                 // Bit 23
+    "SCP release failed",                // Bit 24
+    "Discharge OCP II",                  // Bit 25
+    "Discharge OCP III",                 // Bit 26
+    "Discharge undertemperature alarm",  // Bit 27
+    "GPS remote lock",                   // Bit 28
 };
 
 
@@ -576,7 +582,13 @@ void JkRS485Bms::decode_jk02_cell_info_(const std::vector<uint8_t> &data) {
 
   // 134-135-136-137   2   0xD2 0x00    32bit errors bitmastk
   uint32_t raw_errors_bitmask = (uint32_t(data[137 + offset]) << 24) | (uint32_t(data[136 + offset]) << 16) | (uint32_t(data[135 + offset]) << 8) | (uint32_t(data[134 + offset]) << 0);
+  // A float holds 24 bits exactly: once a bit >= 24 is set, the low bits are rounded, which can drop
+  // an alarm or raise one that is not active. The float is kept for compatibility, the hex text sensor
+  // carries the exact 32-bit value.
   this->publish_state_(this->errors_bitmask_sensor_, (float) raw_errors_bitmask);
+  char errors_bitmask_hex[11];  // "0x" + 8 digits + terminator
+  snprintf(errors_bitmask_hex, sizeof(errors_bitmask_hex), "0x%08" PRIX32, raw_errors_bitmask);
+  this->publish_state_(this->errors_bitmask_hex_text_sensor_, errors_bitmask_hex);
   this->publish_state_(this->errors_text_sensor_, this->error_bits_to_string_(raw_errors_bitmask));
 
   // 134 [160=134+26]  2   0xD2        Alarms      bit
@@ -1223,6 +1235,7 @@ void JkRS485Bms::publish_device_unavailable_()
   
   this->publish_state_(status_online_binary_sensor_, false);
   this->publish_state_(errors_text_sensor_, "Offline");
+  this->publish_state_(errors_bitmask_hex_text_sensor_, "Offline");
   this->publish_state_(cell_count_real_sensor_, NAN);
   this->publish_state_(cell_voltage_min_sensor_, NAN);
   this->publish_state_(cell_voltage_max_sensor_, NAN);
@@ -1356,7 +1369,7 @@ std::string JkRS485Bms::error_bits_to_string_(const uint32_t mask) {
 
   if (mask) {
     for (int i = 0; i < ERRORS_SIZE; i++) {
-      if (mask & (1 << i)) {
+      if (mask & (1UL << i)) {
         if (first) {
           first = false;
         } else {

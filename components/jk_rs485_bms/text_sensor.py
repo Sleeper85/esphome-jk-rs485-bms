@@ -1,5 +1,5 @@
-# Updated : 2026.11.19
-# Version : 1.2.1
+# Updated : 2026.12.25
+# Version : 1.2.2
 # GitHub  : https://github.com/Sleeper85/esphome-jk-rs485-bms
 
 import esphome.codegen as cg
@@ -13,6 +13,7 @@ DEPENDENCIES = ["jk_rs485_bms"]
 CODEOWNERS = ["@syssi","@txubelaxu","@Sleeper85"]
 
 CONF_ERRORS = "errors"
+CONF_ERRORS_BITMASK_HEX = "errors_bitmask_hex"
 CONF_TOTAL_RUNTIME_FORMATTED = "total_runtime_formatted"
 CONF_INFO_VENDORID = "info_vendorid"
 CONF_INFO_HARDWARE_VERSION = "info_hardware_version"
@@ -29,6 +30,7 @@ ICON_NETWORK = "mdi:lan"
 
 TEXT_SENSORS = [
     CONF_ERRORS,
+    CONF_ERRORS_BITMASK_HEX,
     CONF_TOTAL_RUNTIME_FORMATTED,
     CONF_INFO_VENDORID,
     CONF_INFO_HARDWARE_VERSION,
@@ -43,6 +45,10 @@ TEXT_SENSORS = [
 CONFIG_SCHEMA = JK_RS485_BMS_COMPONENT_SCHEMA.extend(
     {
         cv.Optional(CONF_ERRORS): text_sensor.text_sensor_schema(
+                text_sensor.TextSensor,
+                icon=ICON_ERRORS,
+        ),
+        cv.Optional(CONF_ERRORS_BITMASK_HEX): text_sensor.text_sensor_schema(
                 text_sensor.TextSensor,
                 icon=ICON_ERRORS,
         ),

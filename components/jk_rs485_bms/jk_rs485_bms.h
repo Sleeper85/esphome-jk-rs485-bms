@@ -1,5 +1,5 @@
-// Updated : 2026.11.19
-// Version : 1.2.3
+// Updated : 2026.12.25
+// Version : 1.2.4
 // GitHub  : https://github.com/Sleeper85/esphome-jk-rs485-bms
 
 // This YAML is free software: you can redistribute it and/or
@@ -383,6 +383,10 @@ class JkRS485Bms : public PollingComponent, public jk_rs485_sniffer::JkRS485Snif
   {
     errors_text_sensor_ = errors_text_sensor;
   }
+  void set_errors_bitmask_hex_text_sensor(text_sensor::TextSensor *errors_bitmask_hex_text_sensor)
+  {
+    errors_bitmask_hex_text_sensor_ = errors_bitmask_hex_text_sensor;
+  }
   void set_info_vendorid_text_sensor(text_sensor::TextSensor *info_vendorid_text_sensor)
   {
     info_vendorid_text_sensor_ = info_vendorid_text_sensor;
@@ -527,6 +531,7 @@ class JkRS485Bms : public PollingComponent, public jk_rs485_sniffer::JkRS485Snif
     text_sensor::TextSensor *info_device_serial_number_text_sensor_;
     text_sensor::TextSensor *network_nodes_available_text_sensor_;
     text_sensor::TextSensor *errors_text_sensor_;
+    text_sensor::TextSensor *errors_bitmask_hex_text_sensor_{nullptr};
     text_sensor::TextSensor *total_runtime_formatted_text_sensor_;
     text_sensor::TextSensor *info_vendorid_text_sensor_;
     text_sensor::TextSensor *info_hardware_version_text_sensor_;

@@ -429,6 +429,12 @@ Other entities are created only for the keys you declare. The available keys are
 - [number/\_\_init\_\_.py](components/jk_rs485_bms/number/__init__.py)
 - [switch/\_\_init\_\_.py](components/jk_rs485_bms/switch/__init__.py)
 
+The alarm register is 32 bits wide, and a JK-PB uses bits 16 to 28. To decode it, use the
+`errors_bitmask_hex` text sensor (`0x` followed by 8 hexadecimal digits, `Offline` when the BMS is
+unavailable). The `errors_bitmask` sensor is kept for compatibility, but it is a float and holds
+only 24 bits exactly: when bit 24 or above is set, its low bits are rounded, which can hide an
+alarm or show one that is not active.
+
 ### Migrating from 1.1
 
 - Remove `protocol_version` from `jk_rs485_sniffer`.
