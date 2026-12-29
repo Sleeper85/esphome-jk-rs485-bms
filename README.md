@@ -310,6 +310,8 @@ To put several JK-B BMS on the same RS485 bus (hardware `>= V11A`, software `>= 
    setting. Never use `0x00`. The ESP then acts as the master (Mode 2).
 3. Plug a Jikong RS485 adapter into the GPS port of each BMS. Connect the adapter wires
    (yellow `A`, white `B`, black `GND`) to the RS485 bus.
+4. In the YAML, set `bms_jk_model: 'B'` in the `vars:` of each JK-B (see
+   [Example YAMLs](#example-yamls)). Without it, the BMS is read as a JK-PB.
 
 <img src="images/BMS_JK_RS485_Modbus_protocol.png" width="600">
 
@@ -338,7 +340,10 @@ To put several JK-B BMS on the same RS485 bus (hardware `>= V11A`, software `>= 
 Two complete examples are provided at the root of this repository. They load the
 `packages/bms/jk/` packages of
 [Sleeper85/esphome-packages](https://github.com/Sleeper85/esphome-packages): one sniffer
-package and one package per BMS (`PB_standard`, `PB_full`, `B_standard` or `B_full`).
+package, then one package per BMS: `jk_bms_rs485_standard.yaml` or `jk_bms_rs485_full.yaml`
+(the full level adds the alarms, protection delays and release times). The BMS model is the
+`bms_jk_model` var of each BMS: `'PB'` (default) or `'B'`. A JK-B and a JK-PB can share the same
+bus.
 
 | Example | Bus master | Addresses | Max BMS |
 | --- | --- | --- | --- |

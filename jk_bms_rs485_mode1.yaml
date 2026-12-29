@@ -1,5 +1,5 @@
-# Updated : 2026.12.23
-# Version : 1.0.2
+# Updated : 2026.12.29
+# Version : 1.0.3
 # GitHub  : https://github.com/Sleeper85/esphome-packages
 
 # This YAML is free software: you can redistribute it and/or
@@ -144,66 +144,74 @@ packages:
       # +--------------------------------------------------------------------------+
 
       # BMS 1 (master)
-      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full
+      - path: 'packages/bms/jk/jk_bms_rs485_standard.yaml' # standard / full
         vars:
           bms_id: '1'                                               # must be a number, prefix of all IDs of this package (bms1_...)
           bms_name: 'JK-BMS 1'                                      # Name of the sub-device in Home Assistant
+          bms_jk_model: 'PB'                                        # the master is a JK-PB
           bms_address: '0x00'                                       # BMS 1 DIP switch (0x00 = master)
           bms_update_interval: '5s'
 
       # BMS 2 (slave)
-      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+      - path: 'packages/bms/jk/jk_bms_rs485_standard.yaml' # standard / full
         vars:
           bms_id: '2'                                               # must be a number, prefix of all IDs of this package (bms2_...)
           bms_name: 'JK-BMS 2'                                      # Name of the sub-device in Home Assistant
+          bms_jk_model: 'PB'                                        # 'PB' : JK-PB (default) / 'B' : JK-B (JK-B slave untested)
           bms_address: '0x01'                                       # BMS 2 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
           bms_update_interval: '5s'
 
       # BMS 3 (slave)
-      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+      - path: 'packages/bms/jk/jk_bms_rs485_standard.yaml' # standard / full
         vars:
           bms_id: '3'                                               # must be a number, prefix of all IDs of this package (bms3_...)
           bms_name: 'JK-BMS 3'                                      # Name of the sub-device in Home Assistant
+          bms_jk_model: 'PB'                                        # 'PB' : JK-PB (default) / 'B' : JK-B (JK-B slave untested)
           bms_address: '0x02'                                       # BMS 3 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
           bms_update_interval: '5s'
 
       # BMS 4 (slave)
-      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+      - path: 'packages/bms/jk/jk_bms_rs485_standard.yaml' # standard / full
         vars:
           bms_id: '4'                                               # must be a number, prefix of all IDs of this package (bms4_...)
           bms_name: 'JK-BMS 4'                                      # Name of the sub-device in Home Assistant
+          bms_jk_model: 'PB'                                        # 'PB' : JK-PB (default) / 'B' : JK-B (JK-B slave untested)
           bms_address: '0x03'                                       # BMS 4 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
           bms_update_interval: '5s'
 
       # BMS 5 (slave)
-      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+      - path: 'packages/bms/jk/jk_bms_rs485_standard.yaml' # standard / full
         vars:
           bms_id: '5'                                               # must be a number, prefix of all IDs of this package (bms5_...)
           bms_name: 'JK-BMS 5'                                      # Name of the sub-device in Home Assistant
+          bms_jk_model: 'PB'                                        # 'PB' : JK-PB (default) / 'B' : JK-B (JK-B slave untested)
           bms_address: '0x04'                                       # BMS 5 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
           bms_update_interval: '5s'
 
       # BMS 6 (slave)
-      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+      - path: 'packages/bms/jk/jk_bms_rs485_standard.yaml' # standard / full
         vars:
           bms_id: '6'                                               # must be a number, prefix of all IDs of this package (bms6_...)
           bms_name: 'JK-BMS 6'                                      # Name of the sub-device in Home Assistant
+          bms_jk_model: 'PB'                                        # 'PB' : JK-PB (default) / 'B' : JK-B (JK-B slave untested)
           bms_address: '0x05'                                       # BMS 6 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
           bms_update_interval: '5s'
 
       # BMS 7 (slave)
-      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+      - path: 'packages/bms/jk/jk_bms_rs485_standard.yaml' # standard / full
         vars:
           bms_id: '7'                                               # must be a number, prefix of all IDs of this package (bms7_...)
           bms_name: 'JK-BMS 7'                                      # Name of the sub-device in Home Assistant
+          bms_jk_model: 'PB'                                        # 'PB' : JK-PB (default) / 'B' : JK-B (JK-B slave untested)
           bms_address: '0x06'                                       # BMS 7 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
           bms_update_interval: '5s'
 
       # BMS 8 (slave)
-      - path: 'packages/bms/jk/jk_bms_rs485_PB_standard.yaml' # PB_standard / PB_full / B_standard / B_full (JK-B slave untested)
+      - path: 'packages/bms/jk/jk_bms_rs485_standard.yaml' # standard / full
         vars:
           bms_id: '8'                                               # must be a number, prefix of all IDs of this package (bms8_...)
           bms_name: 'JK-BMS 8'                                      # Name of the sub-device in Home Assistant
+          bms_jk_model: 'PB'                                        # 'PB' : JK-PB (default) / 'B' : JK-B (JK-B slave untested)
           bms_address: '0x07'                                       # BMS 8 address : DIP switch (JK-PB) or `Device Addr.` (JK-B)
           bms_update_interval: '5s'
 
