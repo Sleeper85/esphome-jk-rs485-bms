@@ -54,6 +54,7 @@ Changes to the `jk_rs485_sniffer` and `jk_rs485_bms` ESPHome components. Each fi
   * Writes to the BMS (numbers, switches) are now queued and sent during bus silences, one frame at a time : in Mode 1 they no longer interrupt the master's traffic, and broadcasting a change to all BMSs no longer blocks the ESP for up to 750 ms
   * Mode 1 : the device info of the slaves (name, versions, serial number, charge / float times) is now requested as soon as they appear, then once an hour ; before, nothing was requested during the first hour, and afterwards the requests went to the master BMS, which never answers them
   * Mode 2 : a BMS that stops answering is now set unavailable after 3 polls without answer, and found again by the network scan when it comes back ; before, it stayed available forever and kept being polled
+  * A BMS at an address that no `jk_rs485_bms` declares is now ignored : it is no longer scanned, polled or sent a broadcast change, and it no longer appears in the `network_nodes_available` text sensor. Before, the ESP asked it for its device info about every 3 s, endlessly, taking bus time from the declared BMS. The Mode 2 scan also only looks for the declared addresses instead of all 15 (issue #4, finding 34 of the audit)
   * Code cleanup : removed the dead code inherited from the JK-BMS BLE / UART components, the commented-out code and the protocol version handling ; all code comments are now in English
 
 * JK RS485 1.1 :

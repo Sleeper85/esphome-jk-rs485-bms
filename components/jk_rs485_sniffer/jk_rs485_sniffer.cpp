@@ -1,5 +1,5 @@
-// Updated : 2026.11.19
-// Version : 1.2.5
+// Updated : 2026.12.31
+// Version : 1.2.6
 // GitHub  : https://github.com/Sleeper85/esphome-jk-rs485-bms
 
 // This YAML is free software: you can redistribute it and/or
@@ -590,7 +590,7 @@ int JkRS485Sniffer::found_next_node_to_discover(void)
   int found_index=-1;
   for (uint8_t j = this->pooling_index.scan_address+1; j < 16; ++j)
   {
-      if (!rs485_network_node[j].available)
+      if (!rs485_network_node[j].available && this->is_configured_(j))
       {
           found_index=j;
           break;
@@ -600,7 +600,7 @@ int JkRS485Sniffer::found_next_node_to_discover(void)
   {
     for (uint8_t j = 1; j <= this->pooling_index.scan_address; ++j)
     {
-        if (!rs485_network_node[j].available)
+        if (!rs485_network_node[j].available && this->is_configured_(j))
         {
             found_index=j;
             break;
@@ -608,6 +608,16 @@ int JkRS485Sniffer::found_next_node_to_discover(void)
     }
   }
   return(found_index);
+}
+
+// Whether a jk_rs485_bms declares this address. Without any, every address counts as declared
+bool JkRS485Sniffer::is_configured_(uint8_t address) const
+{
+  if (this->devices_.empty()) return true;
+  for (auto *device : this->devices_) {
+    if (device->get_address() == address) return true;
+  }
+  return false;
 }
 
 void JkRS485Sniffer::loop() {
@@ -953,7 +963,8 @@ uint8_t JkRS485Sniffer::manage_rx_buffer_(void) {
       this->rx_buffer_.clear();
       result = RX_PARSED_RESPONSE;
       return true;
-    } else {
+    } else if (this->is_configured_(address)) {
+      // A BMS that no jk_rs485_bms declares stays unavailable : it is never polled nor written to
       this->set_node_availability(address, 1);
     }
 

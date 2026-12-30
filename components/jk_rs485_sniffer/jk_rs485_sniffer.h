@@ -1,5 +1,5 @@
-// Updated : 2026.11.19
-// Version : 1.2.4
+// Updated : 2026.12.31
+// Version : 1.2.5
 // GitHub  : https://github.com/Sleeper85/esphome-jk-rs485-bms
 
 // This YAML is free software: you can redistribute it and/or
@@ -121,6 +121,7 @@ class JkRS485Sniffer : public uart::UARTDevice, public Component {
   
   bool calculate_next_pooling(void);
   int found_next_node_to_discover(void);
+  bool is_configured_(uint8_t address) const;
 
   std::vector<uint8_t> rx_buffer_;
   uint16_t rx_timeout_{50};
@@ -180,6 +181,8 @@ class JkRS485SnifferDevice {
  public:
   void set_parent(JkRS485Sniffer *parent) { parent_ = parent; }
   virtual void on_jk_rs485_sniffer_data(const uint8_t &origin_address, const uint8_t &frame_type, const std::vector<uint8_t> &data, const std::string &nodes_available) = 0;
+  // RS485 address of the BMS, 0xFF for a device that has none
+  virtual uint8_t get_address() const { return 0xFF; }
 
  protected:
   friend JkRS485Sniffer;

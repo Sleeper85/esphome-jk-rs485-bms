@@ -77,7 +77,7 @@ Severity:
 | 31 | Writes | High | Grouped switches crash the ESP (1.1) or are never written unless all ten are declared | Fixed, confirmed on a bench |
 | 32 | Code | Medium | Does not compile at log level DEBUG or lower with ESPHome 2026.11 | Fixed |
 | 33 | Writes | High | Broadcast mode also switches charging and discharging on every BMS | Fixed, confirmed on a bench |
-| 34 | Sniffer | Low | Device info requested forever from an address that no BMS declares | Open |
+| 34 | Sniffer | Low | Device info requested forever from an address that no BMS declares | Fixed, to confirm on a bench |
 
 Findings 29 and 30 were found after the first audit, while comparing with the upstream January
 2026 changes. Findings 31 and 32 were found while preparing the bench tests with two JK-B BMSs (HW: V11A, SW: V11.54), and
@@ -262,6 +262,24 @@ on. The other writes, the `balancing` switch (`0x1078`) included, are still broa
 on a bench with two JK-B BMSs (HW: V11A, SW: V11.54): with the broadcast on, `charging` and `discharging` only change the
 BMS they belong to, while `balancing` changes both.
 
+**34. Device info requested forever from an address that no BMS declares (Low)** — to confirm on a bench
+
+When a BMS answers at an address that no `jk_rs485_bms` declares in YAML, the ESP asks it for its
+device info about every 3 s, endlessly. The frame is received, but no BMS component handles it,
+so `last_device_info_request_received_OK` is never updated and the request is repeated. Seen on
+the bench with a BMS moved to address 3: 71 device info frames with 1.1, 11 with the first 1.2
+fixes, which remove the address as soon as it stops answering.
+
+Marking the device info frame as received in the sniffer would not have been enough: the
+settings frame of that address is never marked as received either, so it would have been
+requested every 3 s in its place.
+
+*Fix:* the sniffer now knows which addresses the `jk_rs485_bms` components declare. An address
+that none declares is never set available, so it is never polled, sent a device info request
+(Mode 1) or a broadcast change, and it does not appear in `network_nodes_available`. The Mode 2
+scan only looks for the declared addresses. With no `jk_rs485_bms` at all, every address counts
+as declared, as before.
+
 ### BMS component
 
 **9. Frames decoded without a length check (Medium)** — `5a947db`
@@ -401,17 +419,6 @@ The `rx_timeout` key is stored and printed by `dump_config()`, but nothing uses 
   `trigger_bms2sniffer_event()`.
 - **Global helpers:** `uint32_to_float()`, `int32_to_float()`, `uint16_to_float()` and
   `int16_to_float()` are global functions in `jk_rs485_bms.cpp`, outside the namespace.
-
-**34. Device info requested forever from an address that no BMS declares (Low)**
-
-When a BMS answers at an address that no `jk_rs485_bms` declares in YAML, the ESP asks it for its
-device info about every 3 s, endlessly. The frame is received, but no BMS component handles it,
-so `last_device_info_request_received_OK` is never updated and the request is repeated. Seen on
-the bench with a BMS moved to address 3: 71 device info frames with 1.1, 11 with 1.2, which
-removes the address as soon as it stops answering.
-
-*Suggested fix:* mark the device info frame as received in the sniffer when it sees it, whether
-or not a BMS component is registered for that address.
 
 ## Bench tests
 

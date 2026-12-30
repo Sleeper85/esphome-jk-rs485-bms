@@ -102,6 +102,10 @@ A JK-PB master with JK-B slaves may work, but has not been tested yet.
 The ESP has no address. It listens to the bus, and the BMS declared in YAML (one
 `rs485_address` each) must match the real addresses on the network.
 
+A BMS at an address that no `jk_rs485_bms` declares is ignored. The ESP never scans, polls or
+writes to it, a broadcast change does not reach it, and it does not appear in the
+`network_nodes_available` text sensor.
+
 The sniffer chooses one of two modes on its own, according to what it sees on the bus.
 
 ### Mode 1: a BMS is the master (address `0x00`)
@@ -111,7 +115,7 @@ The ESP mostly listens and decodes the traffic between the master and its slaves
 The master never broadcasts the device info frame. This frame contains the device name,
 hardware and software versions, password, and charge/float times. The ESP requests it itself:
 
-- **When:** from each slave after the slave appears, then once an hour.
+- **When:** from each slave declared in YAML after the slave appears, then once an hour.
 - **Exception, the master BMS:** it neither broadcasts nor answers this request. Its device info
   entities therefore stay empty in this mode.
 
@@ -119,7 +123,7 @@ hardware and software versions, password, and charge/float times. The ESP reques
 
 If no master has spoken for 2 seconds, the ESP becomes the master:
 
-- it scans for addresses that are not yet available;
+- it scans for the declared addresses that are not yet available;
 - it then polls each available BMS: cell info every 5 s, settings every 10 s, device info every
   hour.
 
@@ -474,9 +478,9 @@ Numbers and switches write to the BMS:
 - **Charge and float times** share another register. They can be written only after the device
   info frame has been read.
 - **Broadcast:** `set_broadcast_changes_to_all_bms(true)`, called from a lambda, sends every
-  change to all available BMS. In the [example YAMLs](#example-yamls), the sniffer package
-  exposes it as the `Broadcasting BMS settings to all BMS` switch. The `charging` and
-  `discharging` switches are never broadcast: they only act on their own BMS.
+  change to all available BMS declared in YAML. In the [example YAMLs](#example-yamls), the
+  sniffer package exposes it as the `Broadcasting BMS settings to all BMS` switch. The `charging`
+  and `discharging` switches are never broadcast: they only act on their own BMS.
 
 ![Broadcasting settings to all BMS](images/BMS_JK-PB_RS485_Sniffer_Broadcast.png)
 
